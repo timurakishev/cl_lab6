@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#252a34">
+  <meta name="description" content="LING3306 Corpus Linguistics — Lab 6: Dissect a corpus linguistics research article related to your final project.">
+  <title>CL - Lab 6 (AD)</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="pdf.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="cl6-body">
+  <main class="cl6-page">
+    <header class="cl6-pagehead">
+      <div class="cl6-course-label">LING3306 Corpus Linguistics</div>
+    </header>
+    <div class="cl6-page-title">
+      <p class="cl6-kicker">LAB 6</p>
+      <h1>Article Dissection</h1>
+    </div>
+    <div class="cl6" id="cl6" aria-label="Article Dissection interactive lab">
+  
+      <p class="cl6-intro">Dissect a corpus linguistics research article related to your final project and expand your technical vocabulary.</p>
+
+      <section class="cl6-paper" aria-labelledby="cl6-paper-title">
+        <div class="cl6-eyebrow" id="cl6-paper-title">Journal</div>
+        <p><strong>Research in Corpus Linguistics (RiCL).</strong> Use the Search option on the journal website to find a research article related to your final project topic.</p>
+        <p class="cl6-paper-link"><a href="https://ricl.aelinco.es/index.php/ricl" target="_blank" rel="noopener noreferrer">Open the journal website</a></p>
+      </section>
+
+      <div class="cl6-progress" aria-live="polite">
+        <span id="cl6-progress-label">Task 1 of 8</span>
+      </div>
+      <div class="cl6-progress-rule" role="progressbar" aria-label="Lab progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="cl6-progress-rule"><span id="cl6-progress-bar"></span></div>
+
+      <section class="cl6-work" id="cl6-work" aria-live="polite"></section>
+      <div class="cl6-foot">
+        <button type="button" class="cl6-btn cl6-btn-primary" id="cl6-back">← Previous</button>
+        <button type="button" class="cl6-btn cl6-btn-primary" id="cl6-next">Next →</button>
+      </div>
+      <nav class="cl6-page-numbers" id="cl6-page-numbers" aria-label="Task navigation"></nav>
+    </div>
+
+    <dialog id="cl6-start-confirm" class="cl6-dialog" aria-labelledby="cl6-start-confirm-title">
+      <h3 id="cl6-start-confirm-title">Before you begin:</h3>
+      <p>Please confirm that you have selected a research article from Research in Corpus Linguistics related to your final project and are ready to work together on its dissection.</p>
+      <div class="cl6-confirm-actions">
+        <button type="button" class="cl6-btn cl6-btn-primary" id="cl6-confirm-cancel">Go back</button>
+        <button type="button" class="cl6-btn cl6-btn-primary" id="cl6-confirm-continue">Confirm</button>
+      </div>
+    </dialog>
+
+    <div id="cl6-toast" class="cl6-toast" role="status" aria-live="assertive" hidden></div>
+    <noscript><p>This lab requires JavaScript to provide writing fields, autosave, and PDF export.</p></noscript>
+
+    <footer class="cl6-pagefoot">
+      <span>© 2026 <a href="https://timurakishev.github.io/">Timur Akishev</a>. Powered by <a href="https://jekyllrb.com/">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/">Minimal Mistakes</a>.</span>
+    </footer>
+  </main>
+</body>
+</html>
