@@ -494,3 +494,16 @@ body.cl6-body {font-size:18px;line-height:1.58;background:#252a34;color:#e8edf1;
     font-size: 16px !important;
   }
 }
+/* Consistent typography across all written answers. */
+.cl6-field textarea.cl6-writing {
+  font-family: inherit !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+  letter-spacing: normal !important;
+}
+
+.cl6-field textarea.cl6-writing::placeholder {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
