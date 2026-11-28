@@ -104,7 +104,7 @@
       this.rule(this.y,1,colors.faint);this.y+=20;
       this.small('Students',[s.name1,s.name2,s.name3].filter(Boolean).join(' / '));
       this.small('Date',new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));
-      this.small('Final project topic',s.topic);
+      this.small('Your final research topic (tentative)',s.topic);
       this.heading('Article selection','01');
       this.small('Article title',s.articleTitle);
       this.small('APA reference',s.reference);
@@ -123,7 +123,6 @@
       s.glossary.forEach((g,i)=>{
         this.sub(`${String(i+1).padStart(2,'0')}. ${g.term}`);
         this.text(g.definition,{line:21});
-        this.small('Source / example',g.source);
       });
       this.ensure(142);this.y+=15;this.rule(this.y,1,colors.faint);this.y+=26;this.text('Submission record',{size:15,bold:true,gap:12,line:23});
       const pastes=Math.max(0,Number(s.pastes)||0);

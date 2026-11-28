@@ -444,7 +444,24 @@ body.cl6-body {font-size:18px;line-height:1.58;background:#252a34;color:#e8edf1;
 }
 
 /* Article-specific fields use the existing Lab 5 part and criterion styling. */
-.cl6-article-part + .cl6-article-part {border-top:1px solid #525d68;padding-top:24px;margin-top:24px;}
-.cl6-article-part h3 {margin-top:12px;}
-.cl6-glossary-entry .cl6-criterion-top {margin-bottom:12px;}
+.cl6-article-part {display:flow-root;}
+.cl6-article-part + .cl6-article-part {border:0;padding:0;margin-top:30px;}
+.cl6-article-part h3 {margin:0 0 .4rem;}
+.cl6-article-part > .cl6-field:last-child {margin-bottom:0;}
+
+/* Group the student and article fields without a heavy visual border. */
+.cl6-info-group {border:1px solid rgba(182,197,211,.16);border-radius:10px;padding:20px;margin:0 0 24px;min-width:0;}
+.cl6-info-group > :last-child {margin-bottom:0;}
+.cl6-add-student {display:block;margin:0 0 24px;color:#b4d2e7;border-color:rgba(190,203,216,.28);}
+
+/* Keep each numbered term label beside its input, and definitions below. */
+.cl6-glossary-entry {border:0;padding:0;margin:0 0 30px;display:flow-root;}
+.cl6-glossary-entry > .cl6-field {margin-left:0;}
+.cl6-glossary-entry > .cl6-field:last-child {margin-bottom:0;}
+.cl6-glossary-term {display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:12px;}
+.cl6-glossary-term label {margin:0;}
 .cl6-glossary-entry .cl6-criterion-writing {min-height:108px!important;}
+@media(max-width:760px){
+  .cl6-info-group {padding:14px;}
+  .cl6-glossary-term {grid-template-columns:76px minmax(0,1fr);gap:8px;}
+}

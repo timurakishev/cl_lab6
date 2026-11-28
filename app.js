@@ -32,12 +32,13 @@
     { title:'Review and submission' },
   ];
   const fields = defs.flatMap(d=>d.fields||[]);
-  const initial = () => ({version:1,step:0,name1:'',name2:'',name3:'',topic:'',articleTitle:'',articleUrl:'',reference:'',doi:'',keywords:'',answer:{},glossary:Array.from({length:GLOSSARY_SIZE},()=>({term:'',definition:'',source:''})),pastes:0,pasteLog:[]});
+  const initial = () => ({version:1,step:0,name1:'',name2:'',name3:'',thirdStudent:false,topic:'',articleTitle:'',articleUrl:'',reference:'',doi:'',keywords:'',answer:{},glossary:Array.from({length:GLOSSARY_SIZE},()=>({term:'',definition:''})),pastes:0,pasteLog:[]});
   let state=initial();
   try {
     const saved=JSON.parse(localStorage.getItem(KEY)||'null');
     if(saved?.version===1){
-      state={...initial(),...saved,answer:{...saved.answer},glossary:Array.from({length:GLOSSARY_SIZE},(_,i)=>({term:'',definition:'',source:'',...saved.glossary?.[i]}))};
+      state={...initial(),...saved,answer:{...saved.answer},glossary:Array.from({length:GLOSSARY_SIZE},(_,i)=>({term:saved.glossary?.[i]?.term||'',definition:saved.glossary?.[i]?.definition||''}))};
+      state.thirdStudent=Boolean(saved.thirdStudent || String(saved.name3||'').trim());
       state.step=Math.max(0,Math.min(7,Number(state.step)||0));
     }
   } catch (_) { /* Ignore damaged drafts. */ }
@@ -82,15 +83,15 @@
       <div class="cl6-count" data-short="${count(key)<min}"><span data-count="${key}">${count(key)} words</span><span>Minimum: ${min} words</span></div></div>`;
   }
   function setup() {
-    return header(defs[0].title,1,'Work in pairs or groups of three. Enter your names and your chosen final project topic. Use the Search option on the <a href="'+JOURNAL+'" target="_blank" rel="noopener noreferrer">Research in Corpus Linguistics</a> website to find a research article related to your topic. Read the full article together before completing the remaining tasks.')+
-      `<div class="cl6-duo">${input('name1','Student 1 — full name','',{required:true})}${input('name2','Student 2 — full name','',{required:true})}</div>`+
-      input('name3','Student 3 — full name (optional)')+`<hr class="cl6-rule">`+
-      input('topic','Final project topic','',{required:true})+input('articleTitle','Article title','',{required:true})+
+    return header(defs[0].title,1,'Work in pairs or groups of three. Enter your names and your chosen final project topic. Use the Search option on the <a href="'+JOURNAL+'" target="_blank" rel="noopener noreferrer">Research in Corpus Linguistics</a> website to find a research article related to your topic. You do not need to read the entire article from beginning to end. Work through the tasks in this lab and scan the relevant sections of the article to locate the information you need. Read those sections carefully.')+
+      `<section class="cl6-info-group" aria-label="Students and research topic"><div class="cl6-duo">${input('name1','Student 1 — full name','',{required:true})}${input('name2','Student 2 — full name','',{required:true})}</div>`+
+      (state.thirdStudent ? input('name3','Student 3 — full name','',{required:true})+`<button type="button" class="cl6-btn cl6-add-student" id="cl6-remove-student">− Remove student</button>` : `<button type="button" class="cl6-btn cl6-add-student" id="cl6-add-student">+ Add another student</button>`)+
+      input('topic','Your final research topic (tentative)','',{required:true})+`</section><section class="cl6-info-group" aria-label="Article information">`+input('articleTitle','Article title','',{required:true})+
       input('articleUrl','Article URL','https://',{type:'url',required:true})+
       input('reference','APA reference (including DOI, if available)','Author(s). (Year). Title. Journal, volume(issue), pages. https://doi.org/...',{required:true})+
       input('doi','DOI (enter Not assigned if the article has no DOI)','https://doi.org/...',{required:true})+
       input('keywords','Keywords','Keywords listed in the article; separate with semicolons',{required:true})+
-      `<p class="cl6-help">Bibliographic information can be pasted from the article. If no keywords are listed, enter “Not listed”.</p>`;
+      `<p class="cl6-help">Bibliographic information can be pasted from the article. If no keywords are listed, enter “Not listed”.</p></section>`;
   }
   function articleTask(step) {
     const d=defs[step];
@@ -101,18 +102,17 @@
       writing(f.key,f.min,'Your answer')+(multi?'</section>':'')).join('');
   }
   function glossary() {
-    return header('Glossary',7,'Identify <strong>10 distinct technical terms</strong> relevant to the selected article and your final project. Use the article or other academic resources to understand the terms, then define them in your own words. Add a source or an example if available (optional).')+
+    return header('Glossary',7,'Identify <strong>10 distinct technical terms</strong> relevant to the selected article and your final project. You may use AI to look up definitions, but check that they are accurate and explain the terms in your own words. Do not paste definitions generated by AI; type them yourselves. The writing rule still applies: only short, single-line pastes are permitted (up to 120 characters and 20 words). Longer pastes are blocked and carry the usual deduction.')+
       state.glossary.map((g,i)=>`<section class="cl6-criterion cl6-glossary-entry">
-        <div class="cl6-criterion-top"><span class="cl6-criterion-index">${String(i+1).padStart(2,'0')}</span><div><h3>Term ${i+1}</h3></div></div>
-        <div class="cl6-field"><label for="cl6-term-${i}">Enter term *</label><input id="cl6-term-${i}" data-glossary="term" data-index="${i}" value="${safe(g.term)}" autocomplete="off" required></div>
+        <div class="cl6-field cl6-glossary-term"><label for="cl6-term-${i}">Term ${i+1} *</label><input id="cl6-term-${i}" data-glossary="term" data-index="${i}" value="${safe(g.term)}" placeholder="Enter term" autocomplete="off" required></div>
         <div class="cl6-field"><label for="cl6-definition-${i}">Enter definition *</label><textarea id="cl6-definition-${i}" class="cl6-writing cl6-criterion-writing" data-glossary="definition" data-index="${i}" rows="3" placeholder="Define the term in your own words." required>${safe(g.definition)}</textarea></div>
-        <div class="cl6-field"><label for="cl6-gsource-${i}">Add source/example (optional)</label><input id="cl6-gsource-${i}" data-glossary="source" data-index="${i}" value="${safe(g.source)}" placeholder="Citation, URL or a short example" autocomplete="off"></div>
       </section>`).join('');
   }
   function validation() {
     const issues=[];
-    for(const [key,label] of [['name1','Student 1'],['name2','Student 2'],['topic','final project topic'],['articleTitle','article title'],['reference','APA reference'],['doi','DOI (or Not assigned)'],['keywords','keywords (or Not listed)']])
+    for(const [key,label] of [['name1','Student 1'],['name2','Student 2'],['topic','your final research topic (tentative)'],['articleTitle','article title'],['reference','APA reference'],['doi','DOI (or Not assigned)'],['keywords','keywords (or Not listed)']])
       if(!String(state[key]||'').trim())issues.push(`Task 1: enter ${label}.`);
+    if(state.thirdStudent && !state.name3.trim())issues.push('Task 1: enter Student 3 or remove the additional student.');
     if(!isHttp(state.articleUrl))issues.push('Task 1: enter a valid article URL.');
     else if(!/^https?:\/\/ricl\.aelinco\.es\//i.test(state.articleUrl.trim()))issues.push('Task 1: enter an article URL from the Research in Corpus Linguistics website.');
     for(const [i,d] of defs.entries())for(const f of d.fields||[])
@@ -130,7 +130,7 @@
   function review() {
     const issues=validation();
     const wordTotal=fields.reduce((n,f)=>n+count(f.key),0)+state.glossary.reduce((n,g)=>n+wordCount(g.definition),0);
-    const rows=[['Students',[state.name1,state.name2,state.name3].filter(x=>x.trim()).join(' / ')||'—'],['Final project topic',state.topic||'—'],['Article',state.articleTitle||'—'],['Written work',`${wordTotal} words`],['Glossary',`${state.glossary.filter(g=>g.term.trim()&&g.definition.trim()).length} / ${GLOSSARY_SIZE} entries`],['Paste deduction',`${pasteDeduction()} points (${state.pastes} recorded attempt${state.pastes===1?'':'s'})`]];
+    const rows=[['Students',[state.name1,state.name2,state.name3].filter(x=>x.trim()).join(' / ')||'—'],['Your final research topic (tentative)',state.topic||'—'],['Article',state.articleTitle||'—'],['Written work',`${wordTotal} words`],['Glossary',`${state.glossary.filter(g=>g.term.trim()&&g.definition.trim()).length} / ${GLOSSARY_SIZE} entries`],['Paste deduction',`${pasteDeduction()} points (${state.pastes} recorded attempt${state.pastes===1?'':'s'})`]];
     const disabled=issues.length?'disabled':'';
     return header('Review and submission',8,'Check your work and download the completed report.')+
       `<div class="cl6-aux-heading">Report summary</div><div class="cl6-report-overview">${rows.map(([a,b])=>`<div class="cl6-review-row"><strong>${safe(a)}</strong><span>${safe(b)}</span></div>`).join('')}</div>`+
@@ -184,7 +184,20 @@
   }
   work.addEventListener('input',e=>{if(e.target.matches('input,textarea'))updateValue(e.target);});
   work.addEventListener('change',e=>{if(e.target.matches('input,textarea'))updateValue(e.target);});
-  work.addEventListener('click',async e=>{if(e.target.closest('button')?.id==='cl6-download')await downloadPdf();});
+  work.addEventListener('click',async e=>{
+    const id=e.target.closest('button')?.id;
+    if(id==='cl6-add-student'){
+      state.thirdStudent=true;
+      render();
+      $('#cl6-name3').focus();
+    } else if(id==='cl6-remove-student'){
+      if(state.name3.trim() && !window.confirm('Remove the third student from this group?'))return;
+      state.thirdStudent=false;
+      state.name3='';
+      render();
+      $('#cl6-add-student').focus();
+    } else if(id==='cl6-download')await downloadPdf();
+  });
   // Short pastes in written answers are permitted, including foreign scripts.
   // Names, search queries, settings, tool names and URLs remain unrestricted.
   // Browser-side detection is a deterrent, not proof of misconduct.
