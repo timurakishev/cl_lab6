@@ -33,7 +33,7 @@ body.cl6-body { margin:0; min-height:100vh; background:#252a34; color:#e9e9ea; f
 .cl6 button, .cl6 input, .cl6 textarea, .cl6 select { font: inherit; }
 .cl6-strapline, .cl6-eyebrow, .cl6-section-number, .cl6-field label, .cl6-aux-heading { text-transform: none; font-size: .80rem; font-weight: 650; letter-spacing: .025em; }
 .cl6-strapline { color: var(--cl6-muted); margin: -.4rem 0 .45rem; }
-.cl6-intro { color: #c6c6c6; font-size: 1em; line-height: 1.6; max-width: 50rem; margin-bottom: 1.4rem; }
+.cl6-intro { color: #c6c6c6; font-size: 1em; line-height: 1.6; max-width: 100%; margin-bottom: 1.4rem; }
 .cl6-paper { border-left: 3px solid #7fa4c5; padding: .18rem 0 .22rem 1.05rem; margin-bottom: 1.9rem; }
 .cl6-eyebrow { color: #9fb5ca; margin-bottom: .5rem; }
 .cl6-paper p { font-size: 1rem; line-height: 1.65; margin: .1rem 0 .55rem; }
