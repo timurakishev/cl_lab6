@@ -100,7 +100,7 @@
       const s=this.s,m=this.m;
       this.text('RESEARCH LAB REPORT',{size:11,bold:true,color:colors.blue,gap:8,line:17});
       this.text('Article Dissection',{size:32,bold:true,line:40,gap:8});
-      this.text('LAB 6    |    2026',{size:13,color:colors.muted,gap:30});
+      this.text(`LAB 6    |    ${new Date().getFullYear()}`,{size:13,color:colors.muted,gap:30});
       this.rule(this.y,1,colors.faint);this.y+=20;
       this.small('Students',[s.name1,s.name2,s.name3].filter(Boolean).join(' / '));
       this.small('Date',new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));
