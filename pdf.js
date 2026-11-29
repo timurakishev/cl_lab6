@@ -3,7 +3,7 @@
   'use strict';
   const WIDTH = 760;
   const HEIGHT = 1075; // A4 ratio
-  const SCALE = 1.45;
+  const SCALE = 3.3;
   const LEFT = 58;
   const RIGHT = WIDTH - LEFT;
   const FOOT = HEIGHT - 62;
@@ -133,7 +133,7 @@
         c.font='11px Arial, sans-serif';c.fillStyle=colors.muted;c.fillText('LING3306  /  LAB 6',LEFT,FOOT);
         c.textAlign='right';c.fillText(`${index+1} / ${this.pages.length}`,RIGHT,FOOT);c.restore();
       });
-      return createPDF(this.pages.map(canvas=>canvas.toDataURL('image/jpeg',.78)));
+      return createPDF(this.pages.map(canvas=>canvas.toDataURL('image/jpeg',.95)));
     }
   }
   window.CL6Pdf={build:async(state,meta)=>new Report(state,meta).build()};
